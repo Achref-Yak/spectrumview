@@ -1,0 +1,207 @@
+:root {
+  --sv-bg: #0f1115;
+  --sv-panel: #1a1d24;
+  --sv-border: #2a2f3a;
+  --sv-text: #e6e8ee;
+  --sv-text-dim: #8b93a5;
+  --sv-accent: #6aa9ff;
+  --sv-accent-strong: #4d8bff;
+  --sv-danger: #ff6b6b;
+  --sv-warn: #ffc857;
+  --sv-ok: #5ad19a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--sv-bg);
+  color: var(--sv-text);
+  font-size: 13px;
+  line-height: 1.4;
+  width: 320px;
+  min-height: 420px;
+}
+
+#root { padding: 16px; }
+
+h1 {
+  font-size: 16px;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subtitle {
+  color: var(--sv-text-dim);
+  font-size: 11px;
+  margin: 0 0 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.section {
+  background: var(--sv-panel);
+  border: 1px solid var(--sv-border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.section h2 {
+  font-size: 11px;
+  margin: 0 0 8px;
+  color: var(--sv-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.mode-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.mode-btn {
+  background: transparent;
+  border: 1px solid var(--sv-border);
+  color: var(--sv-text);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.12s;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mode-btn:hover { border-color: var(--sv-accent); }
+.mode-btn.active {
+  background: var(--sv-accent-strong);
+  border-color: var(--sv-accent-strong);
+  color: white;
+}
+.mode-btn .desc {
+  font-size: 10px;
+  opacity: 0.7;
+  font-weight: normal;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--sv-accent);
+}
+.slider-row .value {
+  width: 36px;
+  text-align: right;
+  color: var(--sv-text-dim);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input { accent-color: var(--sv-accent); }
+.toggle span { flex: 1; }
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button.primary {
+  flex: 1;
+  background: var(--sv-accent-strong);
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+button.primary:hover { background: var(--sv-accent); }
+button.primary.danger { background: var(--sv-danger); }
+button.primary.danger:hover { background: #ff5252; }
+
+button.secondary {
+  background: transparent;
+  color: var(--sv-text);
+  border: 1px solid var(--sv-border);
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+button.secondary:hover { border-color: var(--sv-accent); color: var(--sv-accent); }
+
+.host-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  padding: 4px 0;
+  border-top: 1px solid var(--sv-border);
+}
+.host-row:first-of-type { border-top: none; }
+.host-row .host { color: var(--sv-text); }
+.host-row button {
+  background: transparent;
+  border: 1px solid var(--sv-border);
+  color: var(--sv-text-dim);
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.host-row button:hover { color: var(--sv-danger); border-color: var(--sv-danger); }
+
+.inspector-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--sv-border);
+  color: var(--sv-text-dim);
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.inspector-btn:hover { color: var(--sv-accent); border-color: var(--sv-accent); }
+
+.detection {
+  background: rgba(255, 200, 87, 0.08);
+  border: 1px solid rgba(255, 200, 87, 0.3);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--sv-warn);
+  margin-bottom: 10px;
+}
+.detection strong { color: var(--sv-warn); display: block; margin-bottom: 2px; }
+.detection button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0;
+  margin-left: 4px;
+}
